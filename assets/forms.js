@@ -41,6 +41,11 @@
         payload.from_name = 'SICURA website';
         payload.enquiry_type = form.getAttribute('name');
         payload.source_url = window.location.origin + window.location.pathname;
+        var quoteSource = new URLSearchParams(window.location.search).get('source');
+        var fromIndustrialPage = quoteSource === 'industrial-safety-shoes';
+        if (config[0] === 'oemForm' && fromIndustrialPage) {
+          payload.source_url = window.location.origin + '/industrial-safety-shoes/';
+        }
         var response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -51,6 +56,12 @@
         if (!response.ok || result.success !== true) throw new Error('Submission rejected');
         status.textContent = status.getAttribute('data-confirm');
         form.reset();
+        if (config[0] === 'oemForm') {
+          (window.dataLayer = window.dataLayer || []).push({
+            event: 'bulk_quote_submitted',
+            quote_source: fromIndustrialPage ? 'industrial-safety-shoes' : 'homepage'
+          });
+        }
       } catch (error) {
         status.textContent = error.name === 'AbortError'
           ? 'We could not confirm delivery. Please contact sales@sicura.in or use WhatsApp.'
