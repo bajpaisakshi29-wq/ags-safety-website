@@ -765,8 +765,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: border-color 0.2s ease, color 0.2s ease;
   }
   .disclosure-trigger:hover { border-color: var(--ags-orange); color: var(--ags-orange); }
-  .disclosure-trigger .chevron { transition: transform 0.25s ease; }
-  .disclosure-trigger.open .chevron { transform: rotate(180deg); }
   .cap-disclosure-row {
     display: flex;
     gap: 14px;
@@ -781,13 +779,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     color: var(--ags-safety-yellow);
     background: rgba(255,212,0,0.06);
   }
-  .disclosure-panel {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
-    width: 100%;
-  }
-
   .modal-overlay {
     position: fixed;
     inset: 0;
@@ -2714,6 +2705,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="stylesheet" href="assets/refinement.css?v=1">
 <link rel="stylesheet" href="/assets/product-motion.css">
+<link rel="stylesheet" href="/assets/factory-scroll.css">
+<script src="/assets/factory-scroll.js" defer></script>
 
 <style id="leadership-spacing">
   html, body { overflow-x: clip; }
@@ -3340,47 +3333,68 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="cap-disclosure cap-disclosure-row">
-      <button class="disclosure-trigger" id="processToggle" aria-expanded="false" aria-controls="processPanel">
+      <a class="disclosure-trigger factory-process-link" href="#manufacturing-process">
         <span>View Manufacturing Process</span>
-        <span class="chevron">▾</span>
-      </button>
+        <span aria-hidden="true">↓</span>
+      </a>
       <button class="disclosure-trigger cap-overview-trigger" id="overviewModalTrigger">
         <span>Request Capability Overview</span>
       </button>
-      <div class="disclosure-panel" id="processPanel">
-        <div class="process-flow">
-          <div class="process-step">
-            <div class="step-num">01</div>
-            <div class="step-title">Design &amp; Sampling</div>
-            <div class="step-desc">Last development and prototype rounds.</div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">02</div>
-            <div class="step-title">Material Sourcing</div>
-            <div class="step-desc">Leather, PU, and safety components vetted to spec.</div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">03</div>
-            <div class="step-title">Cutting &amp; Stitching</div>
-            <div class="step-desc">Upper construction on dedicated lines.</div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">04</div>
-            <div class="step-title">Molding &amp; Assembly</div>
-            <div class="step-desc">PU direct-injection soling and final build.</div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">05</div>
-            <div class="step-title">QC &amp; Lab Testing</div>
-            <div class="step-desc">Batch checks against CE / ISO / BIS standards.</div>
-          </div>
-          <div class="process-step">
-            <div class="step-num">06</div>
-            <div class="step-title">Packaging &amp; Export</div>
-            <div class="step-desc">Documentation, palletizing, and dispatch.</div>
-          </div>
+    </div>
+  </div>
+</section>
+
+<section class="factory-scroll view" id="manufacturing-process" data-view="capabilities" aria-labelledby="factory-process-title">
+  <div class="factory-scroll-inner">
+    <header class="factory-scroll-head">
+      <div class="cap-eyebrow">Manufacturing process</div>
+      <h2 id="factory-process-title">Inside the Kanpur Factory</h2>
+      <p>Follow a pair from the first sample to dispatch.</p>
+    </header>
+    <div class="factory-scroll-body">
+      <figure class="factory-scroll-visual">
+        <div class="factory-scroll-photos">
+          <img data-factory-photo data-caption="AGS Safety manufacturing facility, Kanpur" data-active
+               src="/assets/about-factory.jpg" loading="lazy" decoding="async" alt="">
+          <img data-factory-photo data-caption="Preparing sole components" src="/assets/video/posters/floor-sole-prep.jpg"
+               loading="lazy" decoding="async" alt="">
+          <img data-factory-photo data-caption="Stitching a footwear upper" src="/assets/video/posters/floor-stitch-closeup.jpg"
+               loading="lazy" decoding="async" alt="">
+          <img data-factory-photo data-caption="The production line in Kanpur" src="/assets/video/posters/floor-production-line.jpg"
+               loading="lazy" decoding="async" alt="">
+          <img data-factory-photo data-caption="Inside the AGS Safety testing lab" src="/assets/video/posters/quality-lab-tour.jpg"
+               loading="lazy" decoding="async" alt="">
+          <img data-factory-photo data-caption="Footwear in the finishing tunnel" src="/assets/video/posters/floor-heat-tunnel.jpg"
+               loading="lazy" decoding="async" alt="">
         </div>
-      </div>
+        <figcaption>AGS Safety manufacturing facility, Kanpur</figcaption>
+      </figure>
+      <ol class="factory-scroll-steps" aria-label="Manufacturing stages">
+        <li class="factory-scroll-step">
+          <h3>Design &amp; Sampling</h3>
+          <p>Last development and prototype rounds.</p>
+        </li>
+        <li class="factory-scroll-step">
+          <h3>Material Sourcing</h3>
+          <p>Leather, PU and safety components selected to the project specification.</p>
+        </li>
+        <li class="factory-scroll-step">
+          <h3>Cutting &amp; Stitching</h3>
+          <p>Cutting and upper construction on dedicated production lines.</p>
+        </li>
+        <li class="factory-scroll-step">
+          <h3>Moulding &amp; Assembly</h3>
+          <p>PU direct-injection soling and final assembly.</p>
+        </li>
+        <li class="factory-scroll-step">
+          <h3>QC &amp; Lab Testing</h3>
+          <p>Batch checks against the agreed footwear specification.</p>
+        </li>
+        <li class="factory-scroll-step">
+          <h3>Packaging &amp; Export</h3>
+          <p>Finished orders are packed, documented and dispatched.</p>
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -4497,25 +4511,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       });
     });
 
-    var processToggle = document.getElementById('processToggle');
-    var processPanel = document.getElementById('processPanel');
-    if (processToggle && processPanel) {
-      processToggle.addEventListener('click', function () {
-        var isOpen = processPanel.classList.contains('open');
-        if (isOpen) {
-          processPanel.style.maxHeight = processPanel.scrollHeight + 'px';
-          requestAnimationFrame(function () { processPanel.style.maxHeight = '0px'; });
-          processPanel.classList.remove('open');
-          processToggle.classList.remove('open');
-          processToggle.setAttribute('aria-expanded', 'false');
-        } else {
-          processPanel.classList.add('open');
-          processToggle.classList.add('open');
-          processToggle.setAttribute('aria-expanded', 'true');
-          processPanel.style.maxHeight = processPanel.scrollHeight + 'px';
-        }
-      });
-    }
   })();
 
   (function () {
