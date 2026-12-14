@@ -982,29 +982,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     padding: 110px 6% 100px;
   }
   .products-inner { max-width: 1180px; margin: 0 auto; }
-  .products-head h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 400;
-    font-size: 34px;
-    line-height: 1.15;
-    max-width: 620px;
-    background: linear-gradient(100deg,
-                rgba(255,255,255,0.7) 0%,
-                #fff 32%,
-                #fff6cf 48%,
-                var(--ags-safety-yellow) 54%,
-                #fff 70%,
-                rgba(255,255,255,0.7) 100%);
-    background-size: 250% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: shine 4.5s linear infinite;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .products-head h2 { animation: none; background-position: 38% center; }
-  }
-
   /* Solar system -- the SICURA range laid out as planets orbiting the
      AGS shield core. Pure CSS 3D: an outer orbit ring rotates, an inner
      counter-rotation keeps each card facing the viewer ("billboarding"). */
@@ -1521,7 +1498,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   @media (max-width: 720px) {
     .products-section { padding: 80px 6%; }
-    .products-head h2 { font-size: 26px; }
     .product-card { width: 200px; }
   }
 
@@ -2729,6 +2705,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="stylesheet" href="assets/refinement.css?v=1">
 <link rel="stylesheet" href="/assets/product-motion.css">
+<link rel="stylesheet" href="/assets/catalogue-reveal.css">
 <link rel="stylesheet" href="/assets/factory-scroll.css?v=2">
 <script src="/assets/factory-scroll.js?v=2" defer></script>
 
@@ -2947,15 +2924,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="products-section view" id="products" data-view="products">
   <div class="products-inner">
-    <div class="products-head">
-      <div class="cap-eyebrow">Products</div>
-      <h2>Built to Spec. Ready to Ship.</h2>
-      <p class="cap-lede">Safety and military footwear, manufactured in Kanpur. Explore the range by style or application, then request specifications, samples or a bulk quote.</p>
-      <button type="button" class="size-guide-trigger" id="sizeGuideTrigger">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v3M15 8v3M19 8v3"/></svg>
-        Size Guide
-      </button>
-    </div>
+    <header class="products-head catalogue-intro">
+      <div class="catalogue-intro-photo">
+        <img src="/assets/products/sicura-side-dark.png" width="750" height="456" loading="lazy" decoding="async"
+             alt="Side profile of a black SICURA safety boot with a yellow sole">
+      </div>
+      <div class="catalogue-intro-copy">
+        <div class="cap-eyebrow">Products</div>
+        <h2>Built to Spec.<br> Ready to Ship.</h2>
+        <p>Safety and military footwear, manufactured in Kanpur. Explore the range by style or application, then request specifications, samples or a bulk quote.</p>
+        <div class="catalogue-intro-actions">
+          <a class="catalogue-browse" href="#footwear-filters">Browse footwear <span aria-hidden="true">↓</span></a>
+          <button type="button" class="size-guide-trigger" id="sizeGuideTrigger">Size Guide</button>
+        </div>
+      </div>
+    </header>
 
     <div class="solar-wrap pop-in" id="solarWrap">
       <div class="solar-galaxy">
@@ -3047,7 +3030,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="solar-caption">Choose a range to explore. All styles are available for bulk and OEM enquiries.</div>
     </div>
 
-    <div class="products-controls">
+    <div class="products-controls" id="footwear-filters">
 <div class="mobile-range-controls"><label for="mobileCollection">Collection<select id="mobileCollection"><option value="all">All footwear</option><option value="chelsea">Chelsea boots</option><option value="boot">Ankle boots</option><option value="lace">Lace-up shoes</option><option value="sport">Sneakers & sport</option></select></label><button type="button" class="mobile-filter-toggle" id="mobileFilterToggle" aria-expanded="false" aria-controls="mobilePurposePanel">Filters</button></div>
 <div class="mobile-purpose-panel" id="mobilePurposePanel" hidden><label for="mobilePurpose">Purpose<select id="mobilePurpose"><option value="all">All purposes</option><option value="industrial">Industrial & heavy-duty</option><option value="military">Military & tactical</option><option value="cold">Cold-weather</option><option value="everyday">Everyday & site-ready</option><option value="sport">Sport & athletic</option><option value="hivis">High-visibility</option></select></label><button type="button" class="mobile-filter-reset" id="mobileFilterReset">Reset filters</button></div>
 <p class="mobile-results" id="mobileProductResults" role="status" aria-live="polite"></p>
