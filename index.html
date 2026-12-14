@@ -182,8 +182,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: #000;
     opacity: 0;
     pointer-events: none;
-    z-index: 15;
+    z-index: 1;
     will-change: opacity;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-video {
+        animation: hero-film-depth 1s linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 88svh;
+        transform-origin: center 38%;
+      }
+      .recede-dim {
+        animation: hero-film-dim 1s linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 88svh;
+      }
+    }
+    @keyframes hero-film-depth {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(12%) scale(1.08); }
+    }
+    @keyframes hero-film-dim {
+      from { opacity: 0; }
+      to { opacity: .46; }
+    }
   }
 
   .brand {
@@ -2705,8 +2729,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="stylesheet" href="assets/refinement.css?v=1">
 <link rel="stylesheet" href="/assets/product-motion.css">
-<link rel="stylesheet" href="/assets/factory-scroll.css">
-<script src="/assets/factory-scroll.js" defer></script>
+<link rel="stylesheet" href="/assets/factory-scroll.css?v=2">
+<script src="/assets/factory-scroll.js?v=2" defer></script>
 
 <style id="leadership-spacing">
   html, body { overflow-x: clip; }

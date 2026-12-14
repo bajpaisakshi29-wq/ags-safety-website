@@ -8,14 +8,23 @@
   const caption = section.querySelector('figcaption');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let activeStage = -1;
+  let outgoingPhoto = null;
   let nearViewport = !('IntersectionObserver' in window);
   let framePending = false;
 
   function selectStage(index) {
     if (activeStage === index) return;
+    if (outgoingPhoto) outgoingPhoto.removeAttribute('data-outgoing');
+    outgoingPhoto = null;
     if (activeStage >= 0) {
       stages[activeStage].removeAttribute('data-active');
       photos[activeStage].removeAttribute('data-active');
+      photos[activeStage].removeAttribute('data-reveal');
+      if (!motion.matches) {
+        outgoingPhoto = photos[activeStage];
+        outgoingPhoto.setAttribute('data-outgoing', '');
+        photos[index].setAttribute('data-reveal', index > activeStage ? 'forward' : 'backward');
+      }
     }
     stages[index].setAttribute('data-active', '');
     photos[index].setAttribute('data-active', '');

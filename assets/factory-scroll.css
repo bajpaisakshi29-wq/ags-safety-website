@@ -3,34 +3,36 @@
 .factory-scroll {
   padding: clamp(3.5rem, 8vw, 7rem) 6%;
   border-block: 1px solid #2c2c24;
-  background: #10110e;
-  color: #f6f4ec;
+  background: radial-gradient(ellipse at 15% 5%, #212019 0, #141510 44%, #10110e 76%);
+  color: #f4f0e6;
   scroll-margin-top: 4.5rem;
 }
 
-.factory-scroll-inner { max-width: 1180px; margin-inline: auto; }
+.factory-scroll-inner { max-width: 1320px; margin-inline: auto; }
 .factory-scroll-head { margin-bottom: clamp(1.65rem, 4vw, 3.25rem); }
 .factory-scroll-head h2 {
   margin: .45rem 0 .6rem;
-  font: 400 clamp(2rem, 5vw, 4.25rem)/1.03 'Fraunces', Georgia, serif;
+  font: 400 clamp(2.15rem, 6vw, 5.4rem)/.98 'Fraunces', Georgia, serif;
+  letter-spacing: -.035em;
 }
 .factory-scroll-head p { color: #c4c3b9; font-size: .86rem; line-height: 1.65; }
 
 .factory-scroll-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 6vw, 6rem);
 }
 
 .factory-scroll-visual {
+  position: relative;
   min-width: 0;
-  border: 1px solid #424237;
-  border-radius: .65rem;
+  border: 1px solid #464136;
+  border-radius: .28rem;
   overflow: hidden;
   background: #171813;
 }
-.factory-scroll-photos { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.factory-scroll-photos { position: relative; aspect-ratio: 8 / 5; overflow: hidden; }
 .factory-scroll-photos img {
   position: absolute;
   inset: 0;
@@ -39,14 +41,16 @@
   object-fit: cover;
   opacity: 0;
 }
-.factory-scroll-photos img[data-active] { opacity: 1; z-index: 1; }
+.factory-scroll-photos img[data-active] { opacity: 1; z-index: 2; }
 .factory-scroll-visual figcaption {
-  display: flex;
-  align-items: center;
-  min-height: 3.25rem;
-  padding: .7rem 1rem;
-  border-top: 1px solid #3a3a30;
-  color: #e2dfcd;
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 2rem clamp(.9rem, 3vw, 1.5rem) .9rem;
+  background: linear-gradient(transparent, rgb(10 10 8 / .88));
+  color: #f4f0e6;
   font-size: .75rem;
   line-height: 1.4;
 }
@@ -95,16 +99,16 @@
 }
 .factory-scroll-step h3 { font: 500 clamp(1.25rem, 2vw, 1.7rem)/1.15 'Fraunces', Georgia, serif; }
 .factory-scroll-step p { margin-top: .45rem; color: #c4c3b9; font-size: .78rem; line-height: 1.6; }
-.factory-scroll[data-enhanced] .factory-scroll-step[data-active] h3 { color: #ffd400; }
+.factory-scroll[data-enhanced] .factory-scroll-step[data-active] h3 { color: #f6dc8b; }
 .factory-scroll[data-enhanced] .factory-scroll-step[data-active]::before {
   background: #ffd400;
   border-color: #ffd400;
-  box-shadow: 0 0 0 .25rem #ffd4002e;
+  box-shadow: 0 0 0 .2rem #ffd40024;
 }
 
 @media (max-width: 760px) {
   .factory-scroll-body { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
-  .factory-scroll-photos { aspect-ratio: auto; height: clamp(8rem, 22svh, 13rem); }
+  .factory-scroll-photos { aspect-ratio: auto; height: clamp(9rem, 26svh, 14rem); }
   .factory-scroll-step { min-height: 6.5rem; }
 }
 
@@ -114,11 +118,16 @@
     top: clamp(4rem, 13vh, 7rem);
     z-index: 3;
   }
-  .factory-scroll[data-enhanced] .factory-scroll-photos img {
-    transform: scale(1.035);
-    transition: opacity .45s ease, transform .65s cubic-bezier(.2,.7,.25,1);
+  .factory-scroll[data-enhanced] .factory-scroll-photos img[data-outgoing] { opacity: 1; z-index: 1; }
+  .factory-scroll[data-enhanced] .factory-scroll-photos img[data-active][data-reveal] {
+    animation: factory-frame-reveal .8s cubic-bezier(.22,.67,.24,1) both;
   }
-  .factory-scroll[data-enhanced] .factory-scroll-photos img[data-active] { transform: scale(1); }
+  .factory-scroll-photos img[data-reveal="forward"] { --factory-frame-clip: inset(0 0 0 15%); }
+  .factory-scroll-photos img[data-reveal="backward"] { --factory-frame-clip: inset(0 15% 0 0); }
+  @keyframes factory-frame-reveal {
+    from { opacity: 0; clip-path: var(--factory-frame-clip); transform: scale(1.045); }
+    to { opacity: 1; clip-path: inset(0); transform: scale(1); }
+  }
   .factory-scroll-step h3,
   .factory-scroll-step::before { transition: color .2s ease, background-color .2s ease, box-shadow .2s ease; }
 }
