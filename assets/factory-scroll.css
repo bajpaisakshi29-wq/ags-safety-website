@@ -42,6 +42,16 @@
   opacity: 0;
 }
 .factory-scroll-photos img[data-active] { opacity: 1; z-index: 2; }
+.factory-scroll-photos .factory-material-photo {
+  object-position: 51% 35%;
+  filter: saturate(.76) contrast(1.06);
+}
+@supports (object-view-box: inset(0)) {
+  .factory-scroll-photos .factory-material-photo {
+    object-view-box: inset(12% 15% 29% 16%);
+    object-position: center;
+  }
+}
 .factory-scroll-visual figcaption {
   position: absolute;
   z-index: 3;
