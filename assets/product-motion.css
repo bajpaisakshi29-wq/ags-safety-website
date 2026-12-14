@@ -1,0 +1,84 @@
+.product-hero .product-inspector {
+  overflow: hidden;
+  border-color: #242420;
+  border-radius: .65rem;
+  box-shadow: 0 12px 30px rgb(24 23 19 / .12);
+}
+
+.inspection-photo {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-hero .product-inspector figcaption {
+  display: flex;
+  align-items: center;
+  min-height: 3.6rem;
+  padding: .8rem 1rem;
+  background: #171713;
+  color: #f4f2e9;
+}
+
+.inspection-feature {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  padding: .4rem .75rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffd400;
+  border-radius: 999px;
+  background: #171713;
+  color: #fff;
+  font: 700 .8125rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.inspection-feature[hidden] { display: none; }
+.inspection-feature:hover { background: #343020; }
+.inspection-feature[aria-pressed="true"] { background: #ffd400; color: #171713; }
+.inspection-feature:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px #171713; }
+.inspection-feature::before {
+  content: "";
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: #ffd400;
+}
+.inspection-feature[aria-pressed="true"]::before { background: #171713; }
+.inspection-upper { left: 49%; top: 43%; }
+.inspection-sole { left: 72%; top: 79%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .inspection-feature { transition: background-color .18s ease, color .18s ease; }
+  .inspection-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 36%, rgb(255 212 0 / .28) 50%, transparent 64%);
+    animation: inspection-sweep .8s ease-out both;
+  }
+
+  @keyframes inspection-sweep {
+    from { transform: translateX(-100%); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .product-card .product-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(112deg, transparent 37%, rgb(255 212 0 / .24) 50%, transparent 63%);
+    transform: translateX(-100%);
+  }
+  .product-card .product-photo:hover::after,
+  .product-card .product-photo:focus-visible::after {
+    animation: inspection-sweep .52s ease-out both;
+  }
+}

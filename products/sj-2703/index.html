@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://www.sicura.in/products/sj-2703/">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="stylesheet" href="/bulk-footwear.css">
+  <link rel="stylesheet" href="/assets/product-motion.css">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SJ 2703 Sport Safety Shoe | SICURA">
   <meta property="og:description" content="Suede leather and Birex textile upper with a dual-density PU/PU sole. Bulk quotes and samples available on request.">
@@ -19,6 +20,7 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-NVL8Z5LT');</script>
   <script src="/assets/forms.js?v=3" defer></script>
+  <script src="/assets/product-inspector.js" defer></script>
 </head>
 <body>
   <header>
@@ -30,18 +32,24 @@
   </header>
   <main class="wrap">
     <section class="product-hero" aria-labelledby="product-title">
-      <figure>
-        <img src="/assets/products/sport-suede-blue.jpg" width="871" height="465"
-             alt="Side view of the blue SICURA SJ 2703 sport safety shoe">
-        <figcaption>SJ 2703 shown in blue</figcaption>
+      <figure class="product-inspector">
+        <div class="inspection-photo">
+          <img src="/assets/products/sport-suede-blue.jpg" width="871" height="465"
+               alt="Side view of the blue SICURA SJ 2703 sport safety shoe">
+          <button type="button" class="inspection-feature inspection-upper" data-specification="sj-upper"
+                  aria-pressed="false" aria-controls="sj-inspection-note" hidden>Upper</button>
+          <button type="button" class="inspection-feature inspection-sole" data-specification="sj-sole"
+                  aria-pressed="false" aria-controls="sj-inspection-note" hidden>Sole</button>
+        </div>
+        <figcaption id="sj-inspection-note" aria-live="polite">SJ 2703 shown in blue</figcaption>
       </figure>
       <div>
         <p class="eyebrow">SICURA by AGS Safety · Made in Kanpur, India</p>
         <h1 id="product-title">SJ 2703 Sport Safety Shoe</h1>
         <dl class="product-specifications">
           <dt>Article</dt><dd>SJ 2703</dd>
-          <dt>Upper</dt><dd>Suede leather with Birex textile</dd>
-          <dt>Sole</dt><dd>Dual-density PU/PU</dd>
+          <dt>Upper</dt><dd id="sj-upper">Suede leather with Birex textile</dd>
+          <dt>Sole</dt><dd id="sj-sole">Dual-density PU/PU</dd>
           <dt>Listed sizes</dt><dd>35–46, subject to confirmation</dd>
         </dl>
         <div class="actions">
