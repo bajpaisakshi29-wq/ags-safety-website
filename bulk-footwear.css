@@ -26,3 +26,23 @@ dd { margin: 0; }
 .buying { margin-block: clamp(2.5rem, 7vw, 5rem); padding: clamp(1.2rem, 4vw, 2.5rem); background: #e9e4da; border-radius: .35rem; }
 .buying p { max-width: 48rem; }
 footer { border-top: 1px solid #d7d3cb; padding-block: 1.1rem; }
+.product-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.6rem, 5vw, 4rem);
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+.product-hero h1 { font-size: clamp(2.25rem, 5.2vw, 4.15rem); }
+.product-hero figure { margin: 0; background: #fff; border: 1px solid #d7d3cb; border-radius: .35rem; }
+.product-hero img { display: block; width: 100%; height: auto; }
+.product-hero figcaption { padding: .5rem 1rem; font-size: .875rem; color: #51443d; }
+.product-specifications { margin-top: 1.25rem; }
+.product-specifications dd { min-width: 0; }
+.product-hero .button { background: #ffd400; color: #171713; }
+.product-hero .button:hover { background: #f0c900; }
+.product-hero .button-secondary { background: transparent; box-shadow: inset 0 0 0 1px #57544d; }
+.product-hero .button-secondary:hover { background: #e9e4da; }
+@media (max-width: 700px) {
+  .product-hero { grid-template-columns: 1fr; }
+}

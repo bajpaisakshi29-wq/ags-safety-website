@@ -103,17 +103,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     position: relative;
   }
 
-  /* Shop Now — hero CTA, jumps straight to the Products view */
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-top: 18px;
+  }
   .hero-cta {
-    position: absolute;
-    left: 6%;
-    bottom: 22%;
-    z-index: 20;
     display: inline-flex;
     align-items: center;
     gap: 10px;
     background: var(--ags-orange);
-    color: #fff;
+    color: #13110a;
     text-decoration: none;
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
@@ -126,11 +128,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     transition: background 0.2s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
   }
-  .hero-cta:hover { background: #c22f0f; }
-  .hero-cta svg { width: 13px; height: 13px; stroke: #fff; fill: none; stroke-width: 2; }
-  @media (max-width: 640px) {
-    .hero-cta { bottom: auto; top: 46%; left: 6%; }
+  .hero-cta:hover { background: #ffe04b; }
+  .hero-cta svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .hero-private-label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #fff;
+    font-size: 12px;
+    text-underline-offset: 4px;
   }
+  .hero-private-label:hover { color: var(--ags-orange); }
   @media (prefers-reduced-motion: reduce) {
     .hero-cta { animation: none; }
   }
@@ -2698,7 +2706,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       top: 214px; left: 6%; right: 6%;
       flex-direction: row; flex-wrap: wrap; gap: 6px;
     }
-    .hero-cta { top: 284px; }
     .headline { bottom: 84px; max-width: 88%; }
     .hero-secondary { bottom: 40px; }
   }
@@ -2831,19 +2838,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <div class="headline">
-    <h1>Engineered for Protection.<br/><em>Certified</em> for the Field.</h1>
+    <h1>Safety Footwear<br/><em>Manufacturer in India</em></h1>
+    <div class="hero-actions">
+      <a href="#oem" class="hero-cta shine-cta" data-goto-view="oem">
+        <span>Get a Bulk Quote</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="/?intent=private-label#oem" class="hero-private-label" data-goto-view="oem" data-purchase-type="private-label">Discuss Private Label</a>
+    </div>
   </div>
-
-  <a href="#" class="hero-cta shine-cta" data-goto-view="products">
-    <span>Explore Footwear</span>
-    <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-  </a>
   <button type="button" class="hero-secondary" id="heroSampleTrigger">Request a Sample →</button>
 
   <div class="hero-quicklinks">
     <a href="https://wa.me/917572031111?text=Hi%2C%20I%27d%20like%20to%20schedule%20a%20visit%20to%20the%20SICURA%20factory%20in%20Kanpur." target="_blank" rel="noopener" class="hero-quicklink">Visit Plant</a>
-    <a href="#" class="hero-quicklink" data-goto-view="products">View Range</a>
-    <a href="#" class="hero-quicklink" data-goto-view="oem">OEM Inquiry</a>
+    <a href="#products" class="hero-quicklink" data-goto-view="products">View Range</a>
   </div>
 
   <div class="sicura-badge">
@@ -2925,7 +2933,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cap-eyebrow">Products</div>
       <h2>Built to Spec. Ready to Ship.</h2>
       <p class="cap-lede">Safety and military footwear, manufactured in Kanpur. Explore the range by style or application, then request specifications, samples or a bulk quote.</p>
-      <p><a href="/industrial-safety-shoes/">Compare industrial safety shoes for bulk orders</a></p>
+      <p><a href="/industrial-safety-shoes/" data-carry-campaign>Compare industrial safety shoes for bulk orders</a></p>
+      <p><a href="/products/sj-2703/" data-carry-campaign>View SJ 2703 Sport Safety Shoe specifications</a></p>
       <button type="button" class="size-guide-trigger" id="sizeGuideTrigger">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v3M15 8v3M19 8v3"/></svg>
         Size Guide
@@ -3992,8 +4001,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span>Scaling a private-label safety range?</span>
       <span>Looking for a reliable Kanpur manufacturing partner?</span>
     </div>
-    <h2>Discuss an OEM Project</h2>
-    <p class="oem-lede">Tell us about your requirement — product line, volumes, and destination — and our export team will get back to you with specs, MOQs, and lead times.</p>
+    <h2>Get a Bulk or OEM Quote</h2>
+    <p class="oem-lede">Tell us what you need for your first order, where it will ship, and whether you want SICURA footwear or your own branding. Our sales team will confirm the options, minimum order and lead time.</p>
     <div class="oem-trust">Trusted by partners across Germany, Egypt, and the UAE</div>
 
     <form class="oem-form" id="oemForm" name="oem-enquiry" method="POST" action="https://api.web3forms.com/submit">
@@ -4031,8 +4040,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </select>
       </div>
       <div class="oem-field">
-        <label for="oem-quantity">Estimated Order Quantity</label>
-        <input type="text" id="oem-quantity" name="quantity" placeholder="e.g. 5,000 pairs / year">
+        <label for="oem-purchase-type">Buying Purpose</label>
+        <select id="oem-purchase-type" name="purchase_type">
+          <option value="">Select purpose</option>
+          <option value="company-use">For our own workforce</option>
+          <option value="distribution">Resale / distribution</option>
+          <option value="private-label">Private label / OEM</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="oem-field">
+        <label for="oem-product-model">Model or Article</label>
+        <input type="text" id="oem-product-model" name="product_model" placeholder="e.g. SJ 2703">
+      </div>
+      <div class="oem-field">
+        <label for="oem-quantity">First Order Quantity</label>
+        <input type="text" id="oem-quantity" name="quantity" placeholder="e.g. 500 pairs">
+      </div>
+      <div class="oem-field">
+        <label for="oem-annual-quantity">Estimated Annual Quantity (Optional)</label>
+        <input type="text" id="oem-annual-quantity" name="annual_quantity" placeholder="e.g. 2,000 pairs per year">
       </div>
       <div class="oem-field">
         <label for="oem-timeline">Target Timeline</label>
@@ -4040,7 +4067,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="oem-field full">
         <label for="oem-message">Requirements</label>
-        <textarea id="oem-message" name="message" placeholder="Specs, certifications needed, order pattern, anything else relevant."></textarea>
+        <textarea id="oem-message" name="message" placeholder="Work environment, size range, required standard, branding or delivery city."></textarea>
+      </div>
+      <div class="oem-field full">
+        <label for="oem-reference">RFQ or Reference Link (Optional)</label>
+        <input type="url" id="oem-reference" name="reference_url" placeholder="https://…">
       </div>
       <div class="oem-submit-row">
         <button type="submit" class="oem-submit shine-cta">Send Inquiry</button>
@@ -4188,6 +4219,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="product-modal-price" id="productModalPrice"></div>
       <dl class="product-modal-specs" id="productModalSpecs"></dl>
       <p id="productModalDesc"></p>
+      <a id="productModalDetailLink" href="/products/sj-2703/" data-carry-campaign hidden>Open the SJ 2703 product page</a>
       <button type="button" class="size-guide-trigger" id="productModalSampleTrigger" style="margin-top:16px;">Request a Sample of This Style →</button>
       <button type="button" class="size-guide-trigger" id="productModalQuoteAdd" style="margin-top:10px;">+ Add to Quote List</button>
       <div class="related-products" id="relatedProducts">
@@ -4257,7 +4289,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     function goTo(name) {
       var target = document.querySelector('.view[data-view="' + name + '"]');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) target.scrollIntoView({ block: 'start' });
     }
 
     dockItems.forEach(function (item) {
@@ -4273,6 +4305,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.querySelectorAll('[data-goto-view]').forEach(function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
+        if (el.dataset.purchaseType) {
+          document.getElementById('oem-purchase-type').value = el.dataset.purchaseType;
+        }
         goTo(el.getAttribute('data-goto-view'));
       });
     });
@@ -4582,6 +4617,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
     });
+
+    var requestedSample = new URLSearchParams(window.location.search).get('sample');
+    if (Object.prototype.hasOwnProperty.call(seen, requestedSample)) openModal(requestedSample);
 
     if (form) {
       // Submission is handled by assets/forms.js.
@@ -5069,6 +5107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
       var sampleTrigger = document.getElementById('productModalSampleTrigger');
       if (sampleTrigger) sampleTrigger.setAttribute('data-current-product', id);
+      document.getElementById('productModalDetailLink').hidden = id !== 'sport-suede-blue';
 
       currentTrigger = triggerEl || card || null;
       var originRect = (!reduceMotion && currentTrigger) ? currentTrigger.getBoundingClientRect() : null;
@@ -5232,7 +5271,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </script>
 
-<script src="assets/forms.js?v=2" defer></script>
+<script src="assets/forms.js?v=3" defer></script>
 <!-- Floating WhatsApp + Quote List -->
 <style>
   .fab-wa { position: fixed; right: 16px; bottom: 16px; z-index: 850; width: 54px; height: 54px; border-radius: 50%;
@@ -5319,7 +5358,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  document.querySelectorAll('.product-card').forEach(function(card){
   var title=(card.querySelector('.product-model')?.textContent||'').trim(),name=(card.querySelector('.product-name')?.textContent||'').trim();
   var button=document.createElement('button');button.type='button';button.className='card-enquiry';button.textContent='Request quote →';button.setAttribute('aria-label','Request quote for '+(title?title+' — ':'')+name);
-  button.addEventListener('click',function(event){event.stopPropagation();var field=document.getElementById('oem-message');var label=(title?title+' — ':'')+name;if(!title)label+=' (article '+card.dataset.product+')';var line='Product of interest: '+label+'.';field.value=field.value.replace(/Product of interest:[^\n]*\n?/,'');field.value=line+(field.value?'\n'+field.value:'');document.getElementById('oem').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});field.focus({preventScroll:true});});
+  button.addEventListener('click', function (event) {
+    event.stopPropagation();
+    document.getElementById('oem-product-model').value = title || card.dataset.product;
+    document.getElementById('oem-category').value = card.dataset.purpose === 'military' ? 'military-boots' : 'safety-footwear';
+    document.getElementById('oem').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    document.getElementById('oem-message').focus({preventScroll:true});
+  });
   button.addEventListener('keydown',function(event){event.stopPropagation();});card.setAttribute('role','group');card.removeAttribute('tabindex');var photo=card.querySelector('.product-photo');photo.setAttribute('role','button');photo.setAttribute('tabindex','0');photo.setAttribute('aria-label','View '+(title?title+' — ':'')+name+' details');photo.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();card.click();}});card.appendChild(button);
  });
 document.getElementById('mobileProductResults').textContent=document.querySelectorAll('.product-card').length+' styles';
