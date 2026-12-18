@@ -2,7 +2,7 @@
 /plant/ /#capabilities 301
 /range /#products 301
 /range/ /#products 301
-/oem /#oem 301
-/oem/ /#oem 301
-/defence /#products 301
-/defence/ /#products 301
+/oem /oem-footwear/ 301
+/oem/ /oem-footwear/ 301
+/defence /military-tactical-boots/ 301
+/defence/ /military-tactical-boots/ 301
